@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR SIAM HOSEN</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+body, html {
+  margin:0; padding:0; height:100%; background:black; font-family:'Orbitron', sans-serif; overflow:hidden;
+}
+
+/* Welcome Screen */
+.welcome {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; color:white; font-size:2rem;
+}
+.enter-btn {
+  margin-top:20px; padding:15px 30px; font-size:1.2rem; cursor:pointer; border:none; border-radius:50px;
+  background:linear-gradient(45deg,#ff00ff,#00ffff);
+  color:black; font-weight:bold; animation:glow 2s infinite alternate;
+  letter-spacing:2px;
+  transition: all 0.3s ease;
+}
+.enter-btn:hover {
+  transform: scale(1.1);
+  background:linear-gradient(45deg,#00ffff,#ff00ff);
+  box-shadow:0 0 30px #0ff, 0 0 50px #f0f;
+}
+@keyframes glow { from{box-shadow:0 0 10px #ff00ff;} to{box-shadow:0 0 20px #00ffff;} }
+
+/* Main Content */
+.content { display:none; position:relative; width:100%; height:100%; }
+video { width:100%; height:100%; object-fit:cover; }
+
+/* Overlay */
+.overlay {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  pointer-events:auto; z-index:10;
+}
+
+/* Main Logo - Circular with stronger black shadow */
+.logo {
+  width:160px; height:160px; border-radius:50%; object-fit:cover;
+  filter: grayscale(100%);
+  cursor:pointer;
+  /* Increased black effect around logo */
+  box-shadow: 0 0 40px #000, 0 0 100px #000;
+  transition: all 0.5s ease;
+}
+.logo:hover {
+  filter: grayscale(0%);
+  transform:scale(1.05);
+  box-shadow:0 0 60px #000, 0 0 120px #0ff;
+}
+
+/* Name */
+.name {
+  font-size:2rem;
+  font-weight:bold;
+  text-align:center;
+  background: linear-gradient(90deg, #000, #fff, #000);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+  margin:20px 0 30px 0;
+}
+@keyframes shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Social Buttons */
+.buttons {
+  display:flex; gap:20px; justify-content:center; align-items:center;
+}
+.social-btn {
+  width:50px; height:50px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+.social-btn svg {
+  width:30px; height:30px;
+  fill:#fff;
+  transition: all 0.3s ease;
+  filter: grayscale(50%);
+}
+.social-btn:hover svg {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px #0ff);
+}
+
+/* Music Control - bottom right with hover slider */
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  flex-direction: column-reverse; /* button নিচে, slider উপরে */
+}
+
+/* Button */
+#music-btn {
+  background:#111;
+  border:none;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  cursor:pointer;
+  color:#0ff;
+  font-size:1.3rem;
+  box-shadow:0 0 10px #0ff;
+  transition:all 0.3s ease, transform 0.3s ease;
+}
+.music-control:hover #music-btn {
+  transform: scale(1.1);
+  box-shadow:0 0 20px #0ff,0 0 40px #0ff;
+}
+
+/* Slider */
+#volume-slider {
+  width: 0;
+  opacity: 0;
+  transition: all 0.3s ease, transform 0.3s ease;
+  appearance:none;
+  height:5px;
+  background:#333;
+  border-radius:5px;
+  cursor:pointer;
+  margin-bottom:10px; /* button থেকে উপরে gap */
+  transform: translateY(20px); /* hover না হলে নিচে থাকে */
+}
+#volume-slider::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:14px; height:14px;
+  border-radius:50%;
+  background:#0ff;
+  box-shadow:0 0 5px #0ff;
+}
+#volume-slider::-moz-range-thumb {
+  width:14px; height:14px;
+  border-radius:50%;
+  background:#0ff;
+  box-shadow:0 0 5px #0ff;
+}
+.music-control:hover #volume-slider {
+  width:100px;
+  opacity:1;
+  transform: translateY(0px); /* button এর উপরে উঠে আসবে */
+}
+
+/* Created by text */
+.created-by {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  font-size: 0.9rem;
+  color: #fff;
+  opacity: 0.7;
+  animation: floatText 3s ease-in-out infinite, glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes glowText {
+  0% { text-shadow: 0 0 2px #0ff, 0 0 5px #0ff; color: #fff; }
+  50% { text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; color: #0ff; }
+  100% { text-shadow: 0 0 2px #0ff, 0 0 5px #0ff; color: #fff; }
+}
+
+/* Mobile */
+@media (max-width:768px) {
+  .logo { width:120px; height:120px; }
+  .name { font-size:1.4rem; }
+  .buttons { gap:15px; }
+  .social-btn { width:40px; height:40px; }
+  .music-control { bottom: 80px; left:50%; transform:translateX(-50%); flex-direction: column-reverse; }
+  .created-by { font-size:0.7rem; }
+}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <div>Welcome to My Page</div>
+  <button class="enter-btn" onclick="enterSite()">Click to Enter</button>
+</div>
+
+<div class="content" id="content">
+  <video id="video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/video.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay">
+    <img src="assets/gojo.gif.png" alt="Logo" class="logo">
+    <div class="name">MR SIAM HOSEN</div>
+    <div class="buttons">
+      <a href="https://discord.gg/ejwZ7hZuqX" target="_blank" class="social-btn">
+        <svg viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60.104 4.552a58.67 58.67 0 00-14.288-4.552.073.073 0 00-.078.037c-.618 1.08-1.312 2.488-1.797 3.6-5.32-.797-10.605-.797-15.888 0-.48-1.112-1.18-2.52-1.797-3.6a.077.077 0 00-.078-.037A58.15 58.15 0 0010.91 4.55a.064.064 0 00-.03.027C.057 19.36-.865 33.04.383 46.56c.004.077.053.13.103.18a59.797 59.797 0 0017.923 9.105.075.075 0 00.082-.027c1.38-1.888 2.608-3.876 3.63-5.88a.077.077 0 00-.043-.11 41.21 41.21 0 01-5.88-2.772.075.075 0 01-.007-.13c.395-.296.79-.61 1.17-.918a.07.07 0 01.073-.007c12.333 5.664 25.872 5.664 38.15 0a.07.07 0 01.073.007c.38.308.774.622 1.17.918a.076.076 0 01-.006.13 41.192 41.192 0 01-5.88 2.772.077.077 0 00-.043.11c1.03 2.004 2.247 3.992 3.63 5.88a.075.075 0 00.082.027 59.79 59.79 0 0017.924-9.105c.05-.05.1-.103.103-.18 1.45-13.52.326-27.2-10.548-42.0a.064.064 0 00-.03-.027zM23.725 37.84c-3.182 0-5.792-2.918-5.792-6.5 0-3.583 2.58-6.5 5.792-6.5 3.214 0 5.82 2.92 5.792 6.5 0 3.583-2.58 6.5-5.792 6.5zm23.55 0c-3.182 0-5.792-2.918-5.792-6.5 0-3.583 2.58-6.5 5.792-6.5 3.214 0 5.792 2.92 5.792 6.5 0 3.583-2.578 6.5-5.792 6.5z" fill="#fff"/>
+        </svg>
+      </a>
+      <a href="https://www.facebook.com/siam.hosen.927758" target="_blank" class="social-btn">
+        <svg viewBox="0 0 320 512">
+          <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S293.3 0 269.5 0c-73.1 0-121.5 44.38-121.5 124.72v70.62H86.41V288h61.59v224h92.66V288z"/>
+        </svg>
+      </a>
+    </div>
+    <div class="created-by">Created by Siam</div>
+  </div>
+
+  <!-- Music Control -->
+  <div class="music-control">
+    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+    <button id="music-btn">🔊</button>
+  </div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mp3">
+  </audio>
+</div>
+
+<script>
+function enterSite(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("content").style.display="block";
+  const video=document.getElementById("video");
+  const music=document.getElementById("bg-music");
+  video.muted=false;
+  video.play().catch(err=>console.log("ভিডিও চালানো গেল না:",err));
+  music.play().catch(err=>console.log("মিউজিক চালানো গেল না:",err));
+}
+
+const video=document.getElementById("video");
+const music=document.getElementById("bg-music");
+const btn=document.getElementById("music-btn");
+const slider=document.getElementById("volume-slider");
+
+btn.addEventListener("click",()=>{
+  let muteState=music.muted && video.muted;
+  music.muted=video.muted=!muteState;
+  btn.textContent=(music.muted && video.muted)?"🔇":"🔊";
+});
+slider.addEventListener("input",()=>{
+  music.volume=video.volume=slider.value;
+  btn.textContent=(slider.value==0)?"🔇":"🔊";
+});
+</script>
+</body>
+</html>
